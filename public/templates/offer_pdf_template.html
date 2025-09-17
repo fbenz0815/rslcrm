@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Angebot</title>
+    <style>
+        @page { margin: 100px 50px; }
+        body { font-family: 'DejaVu Sans', sans-serif; font-size: 10px; line-height: 1.6; }
+        .header { position: fixed; top: -60px; left: 0px; right: 0px; height: 50px; text-align: right; }
+        .footer { position: fixed; bottom: -60px; left: 0px; right: 0px; height: 50px; font-size: 8px; text-align: center; }
+        .content { margin-top: 50px; }
+        .logo-header { float: right; height: 50px; }
+        .address-block { width: 40%; float: right; text-align: left; line-height: 1.4; margin-top: 20px; }
+        .company-address { width: 40%; float: left; text-align: left; line-height: 1.4; margin-top: 20px; }
+        .clear { clear: both; }
+        .offer-details { margin-top: 40px; margin-bottom: 20px; border-collapse: collapse; width: 100%; }
+        .offer-details td { padding: 4px; border: 1px solid #ddd; }
+        .offer-details td:first-child { font-weight: bold; width: 150px; }
+        .table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .table th, .table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .table th { background-color: #f2f2f2; font-size: 10px; }
+        .total-row { text-align: right; font-weight: bold; }
+        .total-row td { border-top: 3px solid #000; }
+        h1, h2 { font-size: 14px; margin-top: 20px; margin-bottom: 10px; }
+        h3 { font-size: 12px; margin-top: 15px; margin-bottom: 5px; }
+        .signature-block { margin-top: 50px; text-align: left; }
+        .page-break { page-break-before: always; }
+        .text-block { font-size: 10px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="images/logo.png" alt="RSL Logo" class="logo-header">
+    </div>
+    <div class="footer">
+        <p>RSL Mobile Raumsysteme | Feldmannstraße 32 | 46045 Oberhausen</p>
+        <p>www.rsl-container.de | info@rsl-container.de</p>
+    </div>
+
+    <div class="content">
+        <div class="company-address">
+            <p><strong>RSL Mobile Raumsysteme</strong></p>
+            <p>Feldmannstraße 32</p>
+            <p>46045 Oberhausen</p>
+        </div>
+        <div class="address-block">
+            <p><strong>Zentralfunktion Facility Management</strong></p>
+            <p>{{customer_company}}</p>
+            <p>Frau {{customer_contact_person}}</p>
+            <p>{{customer_address}}</p>
+            <p>{{customer_zip_city}}</p>
+        </div>
+        <div class="clear"></div>
+
+        <table class="offer-details">
+            <tr>
+                <td>Angebotsdatum:</td>
+                <td>{{offer_date}}</td>
+            </tr>
+            <tr>
+                <td>Angebotsnummer:</td>
+                <td>{{offer_number}}</td>
+            </tr>
+            <tr>
+                <td>Gültig bis:</td>
+                <td>{{valid_until}}</td>
+            </tr>
+        </table>
+
+        <p style="margin-top: 40px;">Sehr geehrte/r {{customer_contact_person}},</p>
+        <p class="text-block">
+            wir danken für Ihre Anfrage in unserem Hause recht herzlich und offerieren Ihnen unter Zugrundelegung
+            unserer allgemeinen Geschäftsbedingungen freibleibend wie nachstehend aufgeführt unser Angebot.
+        </p>
+
+        <h2 style="font-size: 14px; margin-top: 20px;">ANGEBOT - {{offer_number}}</h2>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Beschreibung</th>
+                    <th>Menge</th>
+                    <th>Einzelpreis</th>
+                    <th>Gesamt</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{offer_items_table_rows}}
+            </tbody>
+            <tfoot>
+                <tr class="total-row">
+                    <td colspan="3">Gesamtsumme:</td>
+                    <td>€ {{total_amount}}</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="page-break"></div>
+
+        <p class="text-block">
+            <h2 style="font-size: 14px; margin-top: 20px;">Technische Beschreibung</h2>
+            <p>Hier können Sie den statischen Text zur Baubeschreibung und den technischen Details einfügen. Sie können diesen Text direkt in dieser HTML-Datei bearbeiten, ohne den PHP-Code zu ändern.</p>
+        </p>
+
+        <div class="page-break"></div>
+
+        <p class="text-block">
+            <h2 style="font-size: 14px; margin-top: 20px;">Allgemeine Geschäftsbedingungen</h2>
+            <p>Hier können Sie die statischen AGBs einfügen. Auch diesen Text können Sie direkt hier bearbeiten.</p>
+        </p>
+    </div>
+
+    <div class="signature-block">
+        <p>Wir hoffen, dass Ihnen unser Angebot zusagt. Über einen Auftrag würden wir uns sehr freuen.</p>
+        <p>Sollten Sie noch Fragen haben, steht Ihnen der Unterzeichner selbstverständlich gerne zur Verfügung.</p>
+        <p>Vertrauend Sie hiermit im Moment ausreichend informiert zu haben verbleiben wir</p>
+        <p style="margin-top: 20px;">mit freundlichen Grüßen</p>
+        <p>Felix Benz</p>
+    </div>
+</body>
+</html>

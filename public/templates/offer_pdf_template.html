@@ -5,15 +5,15 @@
     <title>Angebot</title>
     <style>
         @page { margin: 100px 50px; }
-        body { font-family: 'DejaVu Sans', sans-serif; font-size: 10px; line-height: 1.6; }
+        body { font-family: 'Arial', sans-serif; font-size: 10px; line-height: 1.6; }
         .header { position: fixed; top: -60px; left: 0px; right: 0px; height: 50px; text-align: right; }
         .footer { position: fixed; bottom: -60px; left: 0px; right: 0px; height: 50px; font-size: 8px; text-align: center; }
-        .content { margin-top: 50px; }
+        .content { margin-top: 30px; }
         .logo-header { float: right; height: 50px; }
-        .address-block { width: 40%; float: right; text-align: left; line-height: 1.4; margin-top: 20px; }
-        .company-address { width: 40%; float: left; text-align: left; line-height: 1.4; margin-top: 20px; }
+        .address-block { width: 100%; float: left; text-align: left; line-height: 1.2; margin-top: 35px; }
+        .company-address { width: 100%; float: left; text-align: left; line-height: 1.2; margin-top: 20px; font-size:8px; text-decoration:underline;}
         .clear { clear: both; }
-        .offer-details { margin-top: 40px; margin-bottom: 20px; border-collapse: collapse; width: 100%; }
+        .offer-details { margin-top: 40px; margin-bottom: 20px; border-collapse: collapse; width: 100%; border: none;}
         .offer-details td { padding: 4px; border: 1px solid #ddd; }
         .offer-details td:first-child { font-weight: bold; width: 150px; }
         .table { width: 100%; border-collapse: collapse; margin-top: 20px; }
@@ -21,7 +21,7 @@
         .table th { background-color: #f2f2f2; font-size: 10px; }
         .total-row { text-align: right; font-weight: bold; }
         .total-row td { border-top: 3px solid #000; }
-        h1, h2 { font-size: 14px; margin-top: 20px; margin-bottom: 10px; }
+        h1, h2 { font-size: 14px; margin-top: 20px; margin-bottom: 10px; border:1px solid #ddd;line-height: 1.2, float: middle; }
         h3 { font-size: 12px; margin-top: 15px; margin-bottom: 5px; }
         .signature-block { margin-top: 50px; text-align: left; }
         .page-break { page-break-before: always; }
@@ -30,7 +30,7 @@
 </head>
 <body>
     <div class="header">
-        <img src="images/logo.png" alt="RSL Logo" class="logo-header">
+        <img src="https://rslcrm.dahmsbenz.de/images/RSL_LOGO_cmyk.jpg" alt="RSL Logo" class="logo-header">
     </div>
     <div class="footer">
         <p>RSL Mobile Raumsysteme | Feldmannstraße 32 | 46045 Oberhausen</p>
@@ -39,14 +39,11 @@
 
     <div class="content">
         <div class="company-address">
-            <p><strong>RSL Mobile Raumsysteme</strong></p>
-            <p>Feldmannstraße 32</p>
-            <p>46045 Oberhausen</p>
+            <p><strong>RSL Mobile Raumsysteme</strong> | Feldmannstr. 32 | 46045 Oberhausen</p>
         </div>
         <div class="address-block">
-            <p><strong>Zentralfunktion Facility Management</strong></p>
-            <p>{{customer_company}}</p>
-            <p>Frau {{customer_contact_person}}</p>
+            <p><strong>{{customer_company}}</strong></p>
+            <p>{{customer_contact_person}}</p>
             <p>{{customer_address}}</p>
             <p>{{customer_zip_city}}</p>
         </div>
@@ -73,7 +70,7 @@
             unserer allgemeinen Geschäftsbedingungen freibleibend wie nachstehend aufgeführt unser Angebot.
         </p>
 
-        <h2 style="font-size: 14px; margin-top: 20px;">ANGEBOT - {{offer_number}}</h2>
+        <h2 style="font-size: 12px; margin-top: 20px; text-align: center; padding-bottom:5px;">ANGEBOT - {{offer_number}}</h2>
 
         <table class="table">
             <thead>
